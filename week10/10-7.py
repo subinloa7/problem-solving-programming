@@ -13,3 +13,23 @@
 # (3) 단어 사이에 여러 개의 공백이 있거나 문장 앞뒤에 공백이 있을 수 있음. 
 # ex) AAABBACCCC -> A3B2A1C4
 # ex) ABCDEFGHI -> A1B1C1D1E1F1G1H1I1
+
+def compress_text(text):
+    result = ""
+    current = text[0]
+    cnt = 1
+
+    for char in text[1:]:
+        if char == current:
+            cnt += 1
+        else:
+            result += current + str(cnt)
+            current = char
+            cnt = 1
+
+    result += current + str(cnt)
+
+    return result
+
+text = input()
+print(compress_text(text))
