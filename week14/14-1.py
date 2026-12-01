@@ -11,3 +11,21 @@
 # 50 5
 # 예제 출력 :
 # 5 14 23 32 41 50
+
+N, K = map(int, input().split())
+result = []
+
+for i in range(1, N + 1):
+  hundreds = i // 100 
+  tens = (i // 10) % 10 
+  ones = i % 10 
+
+  total = hundreds + tens + ones
+
+  if total == K:
+    result.append(i)
+
+if len(result) == 0:
+  print(-1)
+else:
+  print(*result)
