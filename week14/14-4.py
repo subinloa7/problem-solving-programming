@@ -20,3 +20,25 @@
 # 예제 출력 :
 # 10000
 # 3
+
+N, B = map(int, input().split())
+prices = list(map(int, input().split()))
+
+best = -1
+count = 0 
+
+for i in range(N):
+  for j in range(i + 1, N):
+    for k in range(j + 1, N):
+      total = prices[i] + prices[j] + prices[k]
+
+     if total <= B:
+       if total > best:
+         best = total 
+         count = 1
+
+       elif total == best:
+         count += 1
+
+print(best)
+print(count)
