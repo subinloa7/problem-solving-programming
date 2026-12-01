@@ -11,3 +11,15 @@
 # 2 3 7 8 5 5 
 # 예제 출력 :
 # 3
+
+N, K = map(int, input().split())
+numbers = list(map(int, input().split()))
+
+count = 0 
+
+for i in range(N):
+  for j in range(i + 1, N):
+    if numbers[i] + numbers[j] == K:
+      count += 1
+
+print(count)
