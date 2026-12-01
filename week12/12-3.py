@@ -14,3 +14,17 @@
 # 7 4 -3 2 0 1 -2 4
 # 예제 출력 :
 # -2 0 2 4 4 -3 1 7
+
+N = int(input())
+numbers = list(map(int, input().split()))
+
+for i in range(N - 1):
+    for j in range(N - 1 - i):
+        if numbers[j] % 2 > numbers[j + 1] % 2:
+            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]
+
+        elif numbers[j] % 2 == numbers[j + 1] % 2:
+            if numbers[j] > numbers[j + 1]:
+                numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]
+
+print(*numbers)
