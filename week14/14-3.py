@@ -12,3 +12,18 @@
 # 8000 6000 4000 1000 3000
 # 예제 출력 :
 # 10000
+
+N, B = map(int, input().split())
+prices = list(map(int, input().split()))
+
+best = -1
+
+for i in range(N):
+  for j in range(i + 1, N):
+    total = prices[i] + prices[j]
+
+    if total <= B:
+      if total > best:
+        best = total 
+
+print(best)
