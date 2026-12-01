@@ -32,13 +32,13 @@ for i in range(N):
     for k in range(j + 1, N):
       total = prices[i] + prices[j] + prices[k]
 
-     if total <= B:
-       if total > best:
-         best = total 
-         count = 1
+      if total <= B:
+        if total > best:
+          best = total 
+          count = 1
 
-       elif total == best:
-         count += 1
+        elif total == best:
+          count += 1
 
 print(best)
 print(count)
