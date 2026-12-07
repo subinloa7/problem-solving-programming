@@ -19,3 +19,28 @@
 # 예제 출력 :
 # 1
 # 3
+
+N, T = map(int, input().split())
+scores = list(map(int, input().split()))
+
+best_gap = -1
+count = 0 
+
+for i in range(N - 2):
+  for j in range(i + 1, N - 1):
+    for k in range(j + 1, N):
+      a, b, c = scores[i], scores[j], scores[k]
+
+      if a + b + c < T:
+        continue
+
+      gap = max(a, b, c) - min(a, b, c)
+
+      if best_gap == -1 or gap < best_gap:
+        best_gap = gap
+        count = 1
+      elif gap == best_gap:
+        count += 1
+
+print(best_gap)
+print(count)
