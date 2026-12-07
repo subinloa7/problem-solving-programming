@@ -57,3 +57,56 @@
 # 예제 출력 :
 # BUBBLE 0.045123
 # SELECTION 0.018456
+
+import random
+import time
+
+def bubble_sort(numbers):
+    for end in range(len(numbers) - 1, 0, -1):
+        swapped = False
+
+        for i in range(end):
+            if numbers[i] > numbers[i + 1]:
+                numbers[i], numbers[i + 1] = numbers[i + 1], numbers[i]
+                swapped = True
+
+        if not swapped:
+            break
+
+def selection_sort(numbers):
+    for i in range(len(numbers) - 1):
+        min_index = i
+
+        for j in range(i + 1, len(numbers)):
+            if numbers[j] < numbers[min_index]:
+                min_index = j
+
+        if min_index != i:
+            numbers[i], numbers[min_index] = numbers[min_index], numbers[i]
+
+n = int(input())
+random.seed(42)
+
+original = []
+
+for i in range(n):
+    original.append(random.randint(0, 10000))
+
+for label, sort_function in [
+    ("BUBBLE", bubble_sort),
+    ("SELECTION", selection_sort),
+]:
+    total_elapsed = 0.0
+
+    for trial in range(5):
+        numbers = original.copy()
+
+        start = time.perf_counter()
+        sort_function(numbers)
+        end = time.perf_counter()
+
+        elapsed = end - start
+        total_elapsed += elapsed
+
+    average_elapsed = total_elapsed / 5
+    print(f"{label} {average_elapsed:.6f}")
