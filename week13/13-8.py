@@ -47,3 +47,33 @@
 # 5 9 
 # 예제 출력 :
 # 3
+
+N = int(input())
+meetings = []
+
+for i in range(N):
+    start, end = map(int, input().split())
+    meetings.append([start, end])
+
+for i in range(N - 1):
+    min_index = i
+
+    for j in range(i + 1, N):
+        if meetings[j][1] < meetings[min_index][1]:
+            min_index = j
+
+    if min_index != i:
+        meetings[i], meetings[min_index] = meetings[min_index], meetings[i]
+
+last_end = 0
+count = 0
+
+for meeting in meetings:
+    start = meeting[0]
+    end = meeting[1]
+
+    if start >= last_end:
+        count += 1
+        last_end = end
+
+print(count)
