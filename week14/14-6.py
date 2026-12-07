@@ -24,3 +24,34 @@
 # 예제 출력 :
 # 19 
 # 1
+
+N, W = map(int, input().split())
+weight = list(map(int, input().split()))
+
+best_total = -1
+best_gap = 0 
+
+for i in range(N - 3):
+  for j in range(i + 1, N - 2):
+    for k in range(j + 1, N - 1):
+      for l in range(k + 1, N):
+        a, b, c, d = weight[i], weight[j], weight[k], weight[l]
+        total = a + b + c + d
+
+        arrangements = [[a + b, c + d], [a + c, b + d], [a + d, b + c]]
+
+        for box1, box2 in arrangements:
+          if box1 > W or box2 > W:
+            continue
+
+          gap = abs(box1 - box2)
+          
+          if total > best_total:
+            best_total = total 
+            best_gap = gap
+          elif total == best_total and gap < best_gap:
+            best_gap = gap 
+
+print(best_total)
+if best_total != -1:
+  print(best_gap)
